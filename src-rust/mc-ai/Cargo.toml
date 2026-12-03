@@ -1,0 +1,22 @@
+[package]
+name = "mc-ai"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description.workspace = true
+
+[dependencies]
+mc-editor = { path = "../mc-editor" }
+mc-nvim = { path = "../mc-nvim" }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "blocking"] }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+async-trait = "0.1"
+crossterm = "0.29"
+futures-util = "0.3"
+
+[dev-dependencies]
+tokio-test = "0.4"

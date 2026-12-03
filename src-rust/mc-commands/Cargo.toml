@@ -1,0 +1,10 @@
+[package]
+name = "mc-commands"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+mc-services = { path = "../mc-services" }
+serde_json.workspace = true
+anyhow.workspace = true
+log.workspace = true

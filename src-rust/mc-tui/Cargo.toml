@@ -1,0 +1,11 @@
+[package]
+name = "mc-tui"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+mc-editor = { path = "../mc-editor" }
+mc-services = { path = "../mc-services" }
+crossterm.workspace = true
+ropey.workspace = true
+log.workspace = true

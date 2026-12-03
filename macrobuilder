@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# MacroBuilder: the IDE built for Claude (this module). MacroCoder (../macrocoder) is the code orchestrator.
+# Runs MacroBuilder's own build (src-rust: cargo build --release --bin macrobuilder), else MacroCoder's unified
+# binary in IDE mode (it links the same workbench). Neither built: builds MacroBuilder's own workspace first.
+set -Eeuo pipefail
+IFS=$'\n\t'
+ROOT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd -P)"
+# The v-cli layer's words go to mb (Python, no build needed); everything else is the Rust IDE.
+case "${1:-}" in
+  attach|detach|import|export|overlay|at|suggest|review|group|keys|cl) exec "$ROOT_DIR/mb" "$@" ;;
+esac
+# The desktop suggestion editor (Tauri shell, Rust/WebAssembly UI): a person edits drafts and suggests them;
+# agents agree through mb. Built on first use (desktop/scripts/build.py).
+if [[ "${1:-}" == "desktop" ]]; then
+  shift
+  DESK="${MB_DESKTOP_TARGET:-$HOME/.cache/mb-desktop-target}/release/macrobuilder-desktop"
+  if [[ ! -x "$DESK" || ! -f "$ROOT_DIR/desktop/web/mb-ui.wasm" ]]; then
+    echo "MacroBuilder desktop is not built yet: building it (desktop/scripts/build.py --release) ..." >&2
+    python3 "$ROOT_DIR/desktop/scripts/build.py" --release
+  fi
+  MACROBUILDER_MB="$ROOT_DIR/mb" exec "$DESK" "$@"
+fi
+OWN="$ROOT_DIR/src-rust/target/release/macrobuilder"
+UNIFIED="$ROOT_DIR/../macrocoder/target/release/macrocoder"
+
+if [[ -x "$OWN" ]]; then
+  exec "$OWN" "$@"
+fi
+if [[ -x "$UNIFIED" ]]; then
+  exec -a macrobuilder "$UNIFIED" "$@"
+fi
+echo "MacroBuilder is not built yet: building it (cargo build --release --bin macrobuilder in $ROOT_DIR/src-rust) ..." >&2
+(cd "$ROOT_DIR/src-rust" && cargo build --release --bin macrobuilder)
+exec "$OWN" "$@"

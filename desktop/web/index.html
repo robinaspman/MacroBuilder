@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacroBuilder: suggestion editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <b>MacroBuilder</b>
+  <input id="open-path" placeholder="File to open (project path, or a new one)">
+  <button id="open">Open</button>
+  <button id="show-list">Suggestions</button>
+  <button id="show-review">Review agents' edits</button>
+  <span id="project"></span>
+</nav>
+<main>
+  <div id="view"><p class="empty">Open a file to suggest a change. Agents review every suggestion; nothing is edited by hand.</p></div>
+  <aside id="side"></aside>
+</main>
+<p id="status" role="status"></p>
+<script type="module" src="bridge.mjs"></script>
+</body>
+</html>

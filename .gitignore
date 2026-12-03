@@ -1,0 +1,5 @@
+# Build output (cargo) and generated desktop files: MacroBuilder holds only source.
+src-rust/target/
+target/
+__pycache__/
+*.pyc

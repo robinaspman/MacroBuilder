@@ -1,0 +1,156 @@
+{
+  "schema": "apiplanner.module.v2",
+  "protocol": "apiplanner.module-execution.v2",
+  "id": "macrobuilder",
+  "aliases": [
+    "macrocoder-ide"
+  ],
+  "label": "MacroBuilder",
+  "short_label": "MB",
+  "operator": "apiplanner",
+  "source_reference": "MacroBuilder, the IDE built for Claude: modules/macrobuilder/src-rust (its own Rust workspace: workbench, editor, host, vim/nvim, LSP), started with modules/macrobuilder/macrobuilder; Claude Code hooks in modules/macrobuilder/claude. Split from MacroCoder (the code orchestrator) on 2026-12-03; it was MacroCoder-IDE.",
+  "role": "ide",
+  "activates": "ide-planner",
+  "capabilities": [
+    "claude-code-hosting",
+    "claude-code-edit-journal",
+    "claude-code-first",
+    "ide",
+    "window-docking",
+    "mcp-sync",
+    "vibe-coding",
+    "ai-vim-editing",
+    "hosted-ides",
+    "pty-hosting",
+    "ide-docking"
+  ],
+  "operations": {
+    "ide.activate": {
+      "retry_safe": true,
+      "inputs": [],
+      "outputs": [
+        "ide-planner-state"
+      ]
+    },
+    "ide.launch": {
+      "retry_safe": false,
+      "inputs": [
+        "project-folder"
+      ],
+      "outputs": [
+        "docked-window"
+      ]
+    },
+    "ide.dock": {
+      "retry_safe": true,
+      "inputs": [
+        "window",
+        "link"
+      ],
+      "outputs": [
+        "docked-window"
+      ]
+    },
+    "ide.undock": {
+      "retry_safe": true,
+      "inputs": [],
+      "outputs": [
+        "ide-planner-state"
+      ]
+    },
+    "ide.sync": {
+      "retry_safe": true,
+      "inputs": [
+        "ide"
+      ],
+      "outputs": [
+        "mcp-settings"
+      ]
+    },
+    "ide.sync_all": {
+      "retry_safe": true,
+      "inputs": [],
+      "outputs": [
+        "mcp-settings"
+      ]
+    },
+    "ide.vim_edit": {
+      "retry_safe": false,
+      "inputs": [
+        "file",
+        "vim-steps",
+        "expected-hash"
+      ],
+      "outputs": [
+        "vim-edit-report"
+      ]
+    },
+    "ide.view": {
+      "retry_safe": true,
+      "inputs": [
+        "file",
+        "line"
+      ],
+      "outputs": [
+        "numbered-lines",
+        "hash"
+      ]
+    },
+    "ide.host": {
+      "retry_safe": false,
+      "inputs": [
+        "program",
+        "project-folder"
+      ],
+      "outputs": [
+        "hosted-pane"
+      ]
+    }
+  },
+  "handoffs_from": [
+    "macrocoder"
+  ],
+  "handoffs_to": [
+    "macrocoder"
+  ],
+  "runtime": {
+    "backend": "backend/src/apiplanner_api/ide_planner.py",
+    "http": "/v1/ide-planner",
+    "cli": "api-p ide",
+    "web": "/ide-planner (section) and the dock on every app view (web/components/ide/DockLayer.tsx)",
+    "launcher": "modules/macrobuilder/macrobuilder"
+  },
+  "surfaces": [
+    "local"
+  ],
+  "platforms": {
+    "linux-x11": "full: windows dock into a view (wmctrl, xdotool)",
+    "linux-wayland": "links and web apps dock; program windows can't be moved by another program",
+    "macos": "links and web apps dock; program windows need a desktop shell",
+    "windows": "links and web apps dock; program windows need a desktop shell"
+  },
+  "execution_policy": {
+    "operator_owned_deadline": true,
+    "max_timeout_seconds": 60,
+    "artifact_payloads": "references-only",
+    "ephemeral_artifact_max_hours": 24
+  },
+  "mutation_operations": [
+    "ide.sync",
+    "ide.sync_all",
+    "ide.dock",
+    "ide.undock",
+    "ide.launch"
+  ],
+  "claude": {
+    "hooks": "api-p ide claude install|status|remove [--scope project|user]: Claude Code's Edit/Write/MultiEdit/NotebookEdit edits go into MacroBuilder's journal with an undo (claude/hooks/journal.py)",
+    "guide": "a hosted Claude Code gets its own guide: keep its own tools, vim --batch for many-file changes",
+    "mcp_tools": [
+      "mb_view",
+      "mb_vim_edit",
+      "mb_vim_batch",
+      "mb_undo"
+    ],
+    "skill": "claude/skills/macrobuilder/SKILL.md"
+  }
+}

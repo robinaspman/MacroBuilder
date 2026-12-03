@@ -1,0 +1,9 @@
+[package]
+name = "mc-services"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+anyhow.workspace = true
+log.workspace = true

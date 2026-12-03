@@ -1,0 +1,12 @@
+#!/bin/sh
+# MacroBuilder's v-cli layer (mb = macrobuilder): attach · detach · import · export · overlay · at · suggest ·
+# group · keys · cl. Lean: no api-p startup. The code is never touched by attaching or detaching.
+root=$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd -P)
+# The Rust side's words (version control, vim edits, views, undo) go to the MacroBuilder binary.
+case "${1:-}" in
+  git|vim|view|outline|history|undo|find|replace|refs|def|calls|rename|format|actions|action) exec "$root/modules/macrobuilder/macrobuilder" "$@" ;;
+esac
+py="$root/backend/.venv/bin/python"; [ -x "$py" ] || py=python3
+# Lean start: APIPlanner's pydantic speed-up is for its models, which mb never builds (190 ms → 18 ms of imports,
+# mb suggest list ~360 → ~155 ms on 2026-12-03). MB_T0 lets SpeedMeistro count the start-up too.
+APIPLANNER_PYDANTIC_DEFER=0 MB_T0=$(date +%s%N) PYTHONPATH="$root/backend/src" exec "$py" -m apiplanner_api.macrobuilder_cli "$@"

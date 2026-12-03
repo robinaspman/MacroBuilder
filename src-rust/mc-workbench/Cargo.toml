@@ -1,0 +1,53 @@
+[package]
+name = "mc-workbench"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "macrobuilder"
+path = "src/main.rs"
+
+# The pre-split name of the same program (MacroCoder-IDE), kept so old commands and launchers work.
+[[bin]]
+name = "macrocoder-ide"
+path = "src/main.rs"
+
+[[bin]]
+name = "mc-replay"
+path = "src/replay.rs"
+
+[[bin]]
+name = "mc-gpu"
+path = "src/gpu.rs"
+required-features = ["gpu"]
+
+[features]
+default = []
+gpu = ["dep:wgpu", "dep:winit", "dep:pollster"]
+
+[dependencies]
+mc-services = { path = "../mc-services" }
+mc-commands = { path = "../mc-commands" }
+mc-editor = { path = "../mc-editor" }
+mc-ai = { path = "../mc-ai" }
+mc-lsp = { path = "../mc-lsp" }
+mc-nvim = { path = "../mc-nvim" }
+mc-tui = { path = "../mc-tui" }
+mc-proxy = { path = "../mc-proxy" }
+mc-rpc = { path = "../mc-rpc" }
+mc-host = { path = "../mc-host" }
+ropey.workspace = true
+crossterm.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+anyhow.workspace = true
+log.workspace = true
+bincode = { workspace = true }
+tokio.workspace = true
+toml = "1.1.2"
+dirs = "6"
+ratatui = "0.30"
+ignore = "0.4"
+wgpu = { version = "0.19", optional = true } # held: wgpu 29 is a major API migration; GPU path is optional and must be migrated intentionally
+winit = { version = "0.29", optional = true } # held: winit 0.30 changes event-loop/window APIs; GPU path must be migrated with code proof
+pollster = { version = "0.4", optional = true }

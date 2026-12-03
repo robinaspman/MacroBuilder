@@ -1,0 +1,18 @@
+[package]
+name = "mc-editor"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+mc-services = { path = "../mc-services" }
+mc-commands = { path = "../mc-commands" }
+ropey = { version = "1.6", features = ["simd"] }
+smallvec = { version = "1.13", features = ["serde"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow.workspace = true
+log.workspace = true
+crossterm = "0.29"
+regex = "1"
+ratatui = "0.30"
+memmap2 = "0.9"

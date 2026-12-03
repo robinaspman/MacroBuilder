@@ -1,0 +1,15 @@
+[package]
+name = "mc-lsp"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+mc-services = { path = "../mc-services" }
+mc-editor = { path = "../mc-editor" }
+ropey.workspace = true
+serde = { version = "1.0", features = ["derive"] }
+serde_json.workspace = true
+tokio = { workspace = true, features = ["full"] }
+anyhow.workspace = true
+log.workspace = true
+# similar = "2.4"  # Optional for advanced patching

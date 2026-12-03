@@ -1,0 +1,49 @@
+name = "macrostack-ide"
+description = "MacroStack IDE plugin pack for repair loops and external editor spawns."
+
+[[commands]]
+id = "macrostack.ide.spawn_vim"
+description = "Spawn Vim instance on active file (Alt+Ctrl+V)."
+action = "spawn_vim"
+
+[[commands]]
+id = "macrostack.ide.spawn_vim_split"
+description = "Spawn Vim with a vertical split on active file."
+action = "spawn_vim"
+args = ["-c", "vsplit"]
+
+[[commands]]
+id = "macrostack.ide.spawn_helix"
+description = "Spawn Helix instance on active file."
+action = "spawn_helix"
+
+[[commands]]
+id = "macrostack.ide.spawn_nvim"
+description = "Spawn Neovim instance on active file."
+action = "spawn_nvim"
+
+[[commands]]
+id = "macrostack.ide.open_voice_note"
+description = "Open LEGACY_EXTERNAL_AGENT_WORKFLOW voice repair note in IDE."
+action = "open_voice_note"
+
+[[commands]]
+id = "macrostack.ide.ai_repair_loop"
+description = "Open voice repair note, then spawn Vim for manual fix loop."
+action = "ai_repair_with_vim"
+
+[[commands]]
+id = "macrostack.ide.ai_repair_loop_nvim"
+description = "Open voice repair note, then spawn Neovim for repair loop."
+action = "ai_repair_with_nvim"
+
+[[commands]]
+id = "macrostack.ide.ai_repair_loop_nvim_rpc"
+description = "Run Neovim RPC repair loop using mc-ai + quickfix orchestration."
+action = "ai_repair_with_nvim_rpc"
+
+[[commands]]
+id = "macrostack.ide.pipe_agent_snapshot"
+description = "Send active IDE context to macrostack agent pipe and display summary."
+action = "pipe_json"
+args = ["bash", "agent_pipe.sh"]

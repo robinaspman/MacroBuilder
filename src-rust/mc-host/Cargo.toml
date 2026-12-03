@@ -1,0 +1,17 @@
+[package]
+name = "mc-host"
+version.workspace = true
+edition.workspace = true
+description = "Hosted IDEs: other editors and coding agents running inside MacroCoder-IDE, each in its own PTY"
+
+[dependencies]
+anyhow.workspace = true
+crossterm.workspace = true
+log.workspace = true
+ratatui = "0.30"
+serde = { workspace = true }
+serde_json.workspace = true
+vt100 = "0.16"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

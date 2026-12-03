@@ -1,0 +1,20 @@
+[package]
+name = "mc-collab"
+version.workspace = true
+edition.workspace = true
+description = "Live collaboration stubs"
+rust-version.workspace = true
+
+[features]
+default = ["crdt-yrs", "crdt-loro"]
+crdt-loro = ["dep:loro"]
+crdt-yrs = ["dep:yrs"]
+
+[dependencies]
+mc-rpc = { path = "../mc-rpc" }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+loro = { version = "1", optional = true }
+yrs = { version = "0.22", optional = true }

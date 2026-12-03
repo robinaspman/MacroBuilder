@@ -1,0 +1,14 @@
+[package]
+name = "mc-agent-host"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+mc-services = { path = "../mc-services" }
+mc-commands = { path = "../mc-commands" }
+mc-editor = { path = "../mc-editor" }
+mc-rpc = { path = "../mc-rpc" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json.workspace = true
+anyhow.workspace = true
+log.workspace = true
